@@ -1,0 +1,56 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-asana"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Asana tasks subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-asana"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "asana.task/list",
+  "asana.task/get",
+  "asana.task/schema",
+  "asana.task/create",
+  "asana.task/update",
+  "asana.task/status",
+  "health/check",
+]
+subject_kinds = ["asana.task"]
+
+[[env]]
+key = "ASANA_ACCESS_TOKEN"
+description = "Asana personal access token or OAuth token with task read/write scopes."
+required = true
+sensitive = true
+
+[[env]]
+key = "ASANA_PROJECT_GID"
+description = "Default Asana project gid used for list and create calls."
+required = true
+
+[[env]]
+key = "ASANA_BASE_URL"
+description = "Asana API base URL. Defaults to 'https://app.asana.com/api/1.0'."
+required = false
+
+[[env]]
+key = "ASANA_WORKSPACE_GID"
+description = "Optional workspace gid for advanced search/list integrations."
+required = false
+
+[[env]]
+key = "ASANA_DEFAULT_TAGS"
+description = "Comma-separated tag gids added to newly created tasks."
+required = false
